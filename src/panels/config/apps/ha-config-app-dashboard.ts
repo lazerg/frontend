@@ -88,8 +88,13 @@ class HaConfigAppDashboard extends LitElement {
 
       if (oldSlug !== newSlug && newSlug && !this._loading) {
         this._loadAddon();
-      } else if (oldRoute && oldTab !== "info" && newTab === "info") {
-        // The app can change while another tab shows
+      } else if (
+        oldRoute &&
+        oldTab !== newTab &&
+        (oldTab === "info" || newTab === "info")
+      ) {
+        // The info tab updates only its own copy of the app from events, and
+        // the app can change while another tab shows
         this._loadAddon();
       }
     }
